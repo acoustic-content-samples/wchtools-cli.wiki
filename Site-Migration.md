@@ -1,8 +1,9 @@
-The wchtools-cli can be used to assist in migration of WCH sites from one environment to another.
+The wchtools-cli can be used to assist in migration of WCH artifacts and sites from one environment to another.
 
-Assuming the developer has made updates to the WCH site and wants to migrate those changes forward to the next environment, there are several commands that can facilitate this action.
+Assuming the developer has made updates to the artifacts locally or in a developer specific WCH tenant and wants to migrate those changes forward to the next environment, there are several commands that can facilitate this action.
 
-First, assume the developer has a local working directory with the set of artifacts that he has been working on and exist in the first environment.  The developer may have populated these artifacts in his local working directory using a pull command.  For example:
+First, assume the developer has a local working directory with the set of artifacts that he has been working on and exist in the first (source) environment.  The developer may have populated these artifacts in his local working directory using a pull command.  For example:
+
 > wchtools pull -A --url &lt;env1&gt; --dir &lt;env1dir&gt;
 
 First, the compare command can be run to compare the artifacts between the two environments.  For example:
@@ -19,5 +20,6 @@ Finally, the delete command can optionally be run to remove those artifacts that
 And finally, after previewing the proposed deletions:
 > wchtools delete --url &lt;env2&gt; --manifest my_deletions
 
+## Migrating only specific artifact types
 
-If the developer is working with only a subset of artifacts, perhaps only types, web assets and managed content assets, the use of the artifact type specifiers should be consistent throughout the commands described above.  So, rather than using -A to pull, compare and push all authoring artifacts, the developer may use -awt in each of these commands to specify that only managed content assets, web assets and types would be pulled to the local working directory, compared with the target environment and pushed to the target environment.
+If the developer is working with only a subset of artifacts, perhaps only web assets, layouts and layout mappings, the use of the artifact type specifiers should be consistent throughout the commands described above.  So, rather than using -A to pull, compare and push all authoring artifacts, the developer may use -wlm in each of these commands to specify that only managed content assets, web assets and types would be pulled to the local working directory, compared with the target environment and pushed to the target environment.
